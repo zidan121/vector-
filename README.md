@@ -9,7 +9,7 @@ Browser-based bitmap-to-vector application. It traces raster images into editabl
 - Presets: balanced, detailed, smooth and poster.
 - Interactive source/vector preview.
 - Export editable SVG and transparent PNG at 1x, 2x or 4x.
-- Source alpha/transparency can be preserved when present in the uploaded image.
+- Source alpha/transparency can be preserved when present in the uploaded image.\n- Manual background remover: click a background area, adjust color tolerance, remove the connected region, and download a transparent PNG. Edge pixels receive a soft alpha transition.
 
 ## Run locally
 Requires PHP 8.1+:
@@ -22,12 +22,12 @@ The ImageTracerJS browser library is loaded from jsDelivr, so an internet connec
 
 ## Important limitations
 - This is classical bitmap tracing, not a generative AI image-to-image cartoon model.
-- It does not automatically remove an opaque photo background. Transparency in the source image is preserved; background removal needs a separate segmentation service/model.
+- Background removal is a local color-based flood-fill tool, not AI segmentation. It works best on plain/solid backgrounds; busy photo backgrounds and hair/fine details may need a dedicated AI segmentation model.
 - SVG and PNG export are implemented. EPS, PDF and DXF export are not implemented yet.
 - Inspired by the general bitmap-to-vector workflow of Vectorizer.AI; it does not copy its proprietary engine, UI assets, or code. ImageTracerJS is a separate open-source library; see its license and project documentation.
 
 ## Next milestones
-1. Add crop/region selection and background removal.
+1. Add crop/region selection and AI-assisted subject segmentation.
 2. Add EPS/PDF/DXF exporters and export settings.
 3. Add a server-side queue and optional high-quality vectorization provider.
 4. Add user accounts, saved jobs and usage controls if needed.
