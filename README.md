@@ -1,26 +1,33 @@
 # NEURO VECTOR STUDIO
 
-Web app untuk mengubah foto menjadi ilustrasi Vector Cartoon HD dengan opsi latar transparan.
+Browser-based bitmap-to-vector application. It traces raster images into editable SVG paths using ImageTracerJS and can rasterize the SVG result into PNG.
 
-## Status
-Fondasi UI dan alur upload sudah tersedia. Pemrosesan AI membutuhkan provider image-to-image dan background-removal yang dikonfigurasi melalui backend. Demo lokal tidak mengklaim menghasilkan gambar AI tanpa provider tersebut.
+## Current functionality
+- Client-side processing: selected images are not uploaded to the application server.
+- Input: PNG, JPEG, WebP, BMP and GIF (browser decoding support applies).
+- SVG vector tracing with adjustable color count, path detail, noise reduction and smoothing.
+- Presets: balanced, detailed, smooth and poster.
+- Interactive source/vector preview.
+- Export editable SVG and transparent PNG at 1x, 2x or 4x.
+- Source alpha/transparency can be preserved when present in the uploaded image.
 
-## Menjalankan
-1. Pastikan PHP 8.1+ tersedia.
-2. Jalankan dari folder proyek: `php -S 127.0.0.1:8000 -t public`
-3. Buka http://127.0.0.1:8000
+## Run locally
+Requires PHP 8.1+:
+```bash
+php -S 127.0.0.1:8000 -t public
+```
+Open http://127.0.0.1:8000.
 
-## Konfigurasi AI
-Salin `.env.example` menjadi `.env` dan isi kredensial provider yang kompatibel. Jangan pernah menaruh API key di JavaScript/frontend.
+The ImageTracerJS browser library is loaded from jsDelivr, so an internet connection is required. No API key is required for local vector tracing.
 
-## Fitur fondasi
-- Upload foto JPG, PNG, WEBP (maksimum 10 MB).
-- Preview foto, pengaturan gaya, background, dan ukuran output.
-- Validasi file di server.
-- Adapter provider AI melalui interface backend.
-- Hasil disimpan di folder storage dan dapat diunduh.
+## Important limitations
+- This is classical bitmap tracing, not a generative AI image-to-image cartoon model.
+- It does not automatically remove an opaque photo background. Transparency in the source image is preserved; background removal needs a separate segmentation service/model.
+- SVG and PNG export are implemented. EPS, PDF and DXF export are not implemented yet.
+- Inspired by the general bitmap-to-vector workflow of Vectorizer.AI; it does not copy its proprietary engine, UI assets, or code. ImageTracerJS is a separate open-source library; see its license and project documentation.
 
-## Roadmap
-- Hubungkan provider image-to-image.
-- Hubungkan background removal.
-- Tambahkan autentikasi, riwayat hasil, kuota, dan pembayaran setelah provider inti stabil.
+## Next milestones
+1. Add crop/region selection and background removal.
+2. Add EPS/PDF/DXF exporters and export settings.
+3. Add a server-side queue and optional high-quality vectorization provider.
+4. Add user accounts, saved jobs and usage controls if needed.
