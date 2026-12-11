@@ -5,10 +5,10 @@ Browser-based bitmap-to-vector application. It traces raster images into editabl
 ## Current functionality
 - Client-side processing: selected images are not uploaded to the application server.
 - Input: PNG, JPEG, WebP, BMP and GIF (browser decoding support applies).
-- SVG vector tracing with adjustable color count, path detail, noise reduction and smoothing.
+- SVG vector tracing with adjustable color count, path detail, noise reduction and smoothing.\n- HD cartoon preset: browser-side color posterization and dark contour enhancement before SVG tracing, with adjustable cartoon intensity.
 - Presets: balanced, detailed, smooth and poster.
 - Interactive source/vector preview.
-- Export editable SVG and transparent PNG at 1x, 2x or 4x.
+- Export editable SVG and PNG at 1x, 2x or 4x; transparent pixels are retained when the source/background-removal result has alpha transparency.
 - Source alpha/transparency can be preserved when present in the uploaded image.\n- Manual background remover: click a background area, adjust color tolerance, remove the connected region, and download a transparent PNG. Edge pixels receive a soft alpha transition.
 
 ## Run locally
@@ -21,8 +21,8 @@ Open http://127.0.0.1:8000.
 The ImageTracerJS browser library is loaded from jsDelivr, so an internet connection is required. No API key is required for local vector tracing.
 
 ## Important limitations
-- This is classical bitmap tracing, not a generative AI image-to-image cartoon model.
-- Background removal is a local color-based flood-fill tool, not AI segmentation. It works best on plain/solid backgrounds; busy photo backgrounds and hair/fine details may need a dedicated AI segmentation model.
+- The cartoon preset is a deterministic image-processing effect (posterization + contour enhancement), not generative AI. It does not guarantee a 99% match or recreate unseen details.
+- Background removal is a local color-based flood-fill tool, not AI segmentation. Select a background color and remove the connected region first; it works best on plain/solid backgrounds. Busy photo backgrounds, shadows, hair and fine details may need dedicated AI segmentation and manual cleanup.
 - SVG and PNG export are implemented. EPS, PDF and DXF export are not implemented yet.
 - Inspired by the general bitmap-to-vector workflow of Vectorizer.AI; it does not copy its proprietary engine, UI assets, or code. ImageTracerJS is a separate open-source library; see its license and project documentation.
 
