@@ -60,3 +60,9 @@
 .ai-result>small{display:block;margin-top:10px;color:#8794a5;font-size:10px;line-height:1.55}
 .ai-disclaimer{margin:13px 0 0;color:#8492a4;font-size:10px;line-height:1.6}
 @media(max-width:700px){.ai-studio{padding:17px}.ai-studio-head h3{font-size:19px}.ai-controls{grid-template-columns:1fr}.ai-url-row{flex-direction:column}.ai-url-row button{padding:11px}}
+
+.ai-model-status{display:flex;align-items:center;gap:9px;margin:0 0 15px;padding:11px 13px;border:1px solid #dce8f5;border-radius:9px;background:#fff;color:#68798e;font-size:11px;line-height:1.5}
+.ai-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#e6a23c;box-shadow:0 0 0 3px #fff1d9}
+.ai-dot.ready{background:#16a078;box-shadow:0 0 0 3px #e2f7ef}
+.ai-controls input[type=range]{width:100%;accent-color:#2868e8}
+.ai-controls small{display:block;color:#8090a3;font-size:10px;margin-top:5px}
