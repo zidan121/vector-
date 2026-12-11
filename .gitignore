@@ -1,0 +1,7 @@
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+/storage/results/*
+!/storage/results/.gitkeep
+.env
+/vendor/
+.DS_Store
