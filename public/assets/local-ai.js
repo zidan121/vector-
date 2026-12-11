@@ -40,7 +40,7 @@ async function cartoonize(file){
  const pixels=ctx.getImageData(0,0,pw,ph).data,values=new Float32Array(pw*ph*3);
  for(let i=0,j=0;i<pixels.length;i+=4){values[j++]=pixels[i]/127.5-1;values[j++]=pixels[i+1]/127.5-1;values[j++]=pixels[i+2]/127.5-1;}
  const session=await getSession(style);
- const inputName=session.inputNames[0],outputName=session.outputNames[0];
+ ort.env.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';ort.env.wasm.numThreads=1;const inputName=session.inputNames[0],outputName=session.outputNames[0];
  progressTo(38,'AI sedang menggambar ulang foto menjadi kartun…');
  const tensor=new ort.Tensor('float32',values,[1,ph,pw,3]);
  const outputs=await session.run({[inputName]:tensor}),out=outputs[outputName];
