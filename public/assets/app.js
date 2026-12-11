@@ -1,75 +1,24 @@
 (() => {
-  const input = document.getElementById('imageInput');
-  const dropzone = document.getElementById('dropzone');
-  const preview = document.getElementById('preview');
-  const meta = document.getElementById('fileMeta');
-  const button = document.getElementById('processBtn');
-  const status = document.getElementById('status');
-  const resultStage = document.getElementById('resultStage');
-  const download = document.getElementById('downloadBtn');
-  let selectedFile = null;
-  let previewUrl = null;
-
-  const showStatus = (message, kind = '') => {
-    status.textContent = message;
-    status.className = 'status ' + kind;
-  };
-
-  function selectFile(file) {
-    if (!file) return;
-    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
-    if (!allowed.includes(file.type)) return showStatus('Format file harus JPG, PNG, atau WEBP.', 'error');
-    if (file.size > 10 * 1024 * 1024) return showStatus('Ukuran file maksimal 10 MB.', 'error');
-    selectedFile = file;
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    previewUrl = URL.createObjectURL(file);
-    preview.src = previewUrl;
-    preview.hidden = false;
-    dropzone.querySelector('.upload-icon').hidden = true;
-    dropzone.querySelector('strong').textContent = file.name;
-    dropzone.querySelectorAll('span:not(.upload-icon)').forEach(el => el.hidden = true);
-    dropzone.querySelector('small').textContent = 'Klik untuk mengganti foto';
-    meta.textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB · ' + file.type;
-    showStatus('Foto siap diproses.');
-  }
-
-  input.addEventListener('change', () => selectFile(input.files[0]));
-  ['dragenter', 'dragover'].forEach(name => dropzone.addEventListener(name, e => {
-    e.preventDefault(); dropzone.classList.add('dragging');
-  }));
-  ['dragleave', 'drop'].forEach(name => dropzone.addEventListener(name, e => {
-    e.preventDefault(); dropzone.classList.remove('dragging');
-  }));
-  dropzone.addEventListener('drop', e => selectFile(e.dataTransfer.files[0]));
-
-  button.addEventListener('click', async () => {
-    if (!selectedFile) return showStatus('Pilih foto terlebih dahulu.', 'error');
-    const form = new FormData();
-    form.append('image', selectedFile);
-    form.append('style', document.getElementById('style').value);
-    form.append('background', document.querySelector('input[name="background"]:checked').value);
-    form.append('size', document.getElementById('size').value);
-    button.disabled = true;
-    button.textContent = 'Memeriksa dan mengirim foto…';
-    showStatus('Mengirim foto ke server dengan aman.');
-    try {
-      const response = await fetch('/api/process', { method: 'POST', body: form });
-      const data = await response.json();
-      if (!response.ok || !data.ok) throw new Error(data.message || 'Proses gagal.');
-      resultStage.innerHTML = '';
-      const image = document.createElement('img');
-      image.src = data.image_url;
-      image.alt = 'Hasil vector cartoon';
-      resultStage.appendChild(image);
-      download.href = data.download_url;
-      download.classList.remove('disabled');
-      download.setAttribute('aria-disabled', 'false');
-      showStatus('Selesai! Hasil siap diunduh.', 'success');
-    } catch (error) {
-      showStatus(error.message, 'error');
-    } finally {
-      button.disabled = false;
-      button.innerHTML = '✦ Proses dengan AI <span>→</span>';
-    }
-  });
+'use strict';
+const $=id=>document.getElementById(id),input=$('imageInput'),drop=$('dropzone'),sourcePreview=$('sourcePreview'),sourceImage=$('sourceImage'),processBtn=$('processBtn'),status=$('status'),previewArea=$('previewArea');
+let file=null,originalUrl=null,svgText='',svgUrl='',pngUrl='',imageWidth=0,imageHeight=0,activeView='vector';
+const say=(m,t='')=>{status.textContent=m;status.className='status '+t;};
+const bytes=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
+const safeName=n=>(n.replace(/\.[^.]+$/,'').replace(/[^a-z0-9-_]+/gi,'-').replace(/^-+|-+$/g,'')||'neuro-vector');
+function resetResult(){svgText='';[svgUrl,pngUrl].forEach(u=>u&&URL.revokeObjectURL(u));svgUrl='';pngUrl='';$('downloadSvg').disabled=true;$('downloadPng').disabled=true;$('resultMeta').hidden=true;previewArea.innerHTML='<div class="empty-state"><span>✧</span><b>Hasil vector akan tampil di sini</b><small>Tekan Convert to vector untuk memulai</small></div>';}
+function setFile(f){if(!f)return;const types=['image/png','image/jpeg','image/webp','image/bmp','image/gif'];if(!types.includes(f.type)){say('Format tidak didukung. Gunakan PNG, JPG, WEBP, BMP, atau GIF.','error');return;}if(f.size>10*1024*1024){say('Ukuran file maksimal 10 MB.','error');return;}if(originalUrl)URL.revokeObjectURL(originalUrl);file=f;originalUrl=URL.createObjectURL(f);sourceImage.src=originalUrl;$('sourceName').textContent=f.name;$('sourceInfo').textContent=bytes(f.size)+' · '+f.type;sourcePreview.hidden=false;drop.classList.add('has-file');drop.querySelector('b').textContent='Gambar berhasil dipilih';processBtn.disabled=false;resetResult();say('Gambar siap. Atur parameter lalu convert.');}
+input.addEventListener('change',()=>setFile(input.files[0]));['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('dragging');}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('dragging');}));drop.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
+$('removeImage').addEventListener('click',()=>{file=null;input.value='';sourcePreview.hidden=true;drop.classList.remove('has-file');drop.querySelector('b').textContent='Drop image here';processBtn.disabled=true;resetResult();say('Pilih gambar untuk memulai.');});
+function updateRanges(){$('colorsValue').textContent=$('colors').value+' warna';const d=+$('detail').value;$('detailValue').textContent=d>=8?'Sangat tinggi':d>=6?'Tinggi':d>=4?'Sedang':'Rendah';const n=+$('noise').value;$('noiseValue').textContent=n>=14?'Kuat':n>=7?'Normal':n>0?'Ringan':'Mati';}
+['colors','detail','noise'].forEach(id=>$(id).addEventListener('input',updateRanges));updateRanges();
+$('preset').addEventListener('change',()=>{const p=$('preset').value;if(p==='detailed'){$('colors').value=48;$('detail').value=10;$('noise').value=1;$('smooth').checked=false;}if(p==='balanced'){$('colors').value=24;$('detail').value=7;$('noise').value=8;$('smooth').checked=false;}if(p==='smooth'){$('colors').value=32;$('detail').value=5;$('noise').value=13;$('smooth').checked=true;}if(p==='poster'){$('colors').value=8;$('detail').value=5;$('noise').value=12;$('smooth').checked=true;}updateRanges();});
+function loadImage(url){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=url;});}
+function getOptions(){const d=+$('detail').value,n=+$('noise').value;return{ltres:Math.max(.15,1.6-d*.14),qtres:$('smooth').checked?1.5:Math.max(.2,1.5-d*.12),pathomit:n,rightangleenhance:false,colorsampling:2,numberofcolors:+$('colors').value,mincolorratio:.0005,colorquantcycles:3,layering:0,strokewidth:0,linefilter:$('smooth').checked,scale:1,roundcoords:2,viewbox:true,desc:false,blurradius:n>=14?2:n>=7?1:0,blurdelta:n*3+10};}
+function showPreview(){previewArea.innerHTML='';const img=document.createElement('img');img.src=activeView==='source'?originalUrl:svgUrl;img.alt=activeView==='source'?'Original image':'Vector result';previewArea.appendChild(img);document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===activeView));}
+async function convert(){if(!file)return;if(!window.ImageTracer){say('Mesin vector belum termuat. Periksa koneksi internet lalu refresh halaman.','error');return;}processBtn.disabled=true;processBtn.textContent='Memproses vector…';say('Membaca gambar dan membangun kurva vector. Untuk gambar besar proses dapat memerlukan waktu.');try{const img=await loadImage(originalUrl),maxPixels=2400000,ratio=Math.min(1,Math.sqrt(maxPixels/(img.naturalWidth*img.naturalHeight))),w=Math.max(1,Math.round(img.naturalWidth*ratio)),h=Math.max(1,Math.round(img.naturalHeight*ratio));const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.clearRect(0,0,w,h);if(!$('transparent').checked){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);}ctx.drawImage(img,0,0,w,h);const imageData=ctx.getImageData(0,0,w,h);imageWidth=w;imageHeight=h;say('Tracing '+w+' × '+h+' pixel…');await new Promise(resolve=>setTimeout(resolve,30));svgText=window.ImageTracer.imagedataToSVG(imageData,getOptions());if(!svgText||!svgText.includes('<svg'))throw new Error('Engine tidak menghasilkan SVG. Coba gambar lain.');svgUrl=URL.createObjectURL(new Blob([svgText],{type:'image/svg+xml;charset=utf-8'}));activeView='vector';showPreview();$('dimensionMeta').textContent=w+' × '+h+' px';$('sizeMeta').textContent='SVG '+bytes(new Blob([svgText]).size);$('pathsMeta').textContent=(svgText.match(/<path\b/g)||[]).length.toLocaleString('id-ID')+' paths';$('resultMeta').hidden=false;$('downloadSvg').disabled=false;$('downloadPng').disabled=false;say('Vector berhasil dibuat! Kamu bisa preview dan download SVG atau PNG.','success');}catch(err){console.error(err);say(err.message||'Gagal memproses gambar.','error');}finally{processBtn.disabled=false;processBtn.innerHTML='✦ Convert to vector <span>→</span>';}}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{activeView=t.dataset.view;if(svgUrl)showPreview();else if(activeView==='source'){previewArea.innerHTML='';const img=document.createElement('img');img.src=originalUrl;img.alt='Original image';previewArea.appendChild(img);}}));
+function download(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();}
+$('downloadSvg').addEventListener('click',()=>{if(svgUrl)download(svgUrl,safeName(file.name)+'.svg');});
+$('downloadPng').addEventListener('click',async()=>{if(!svgUrl)return;const scale=+$('exportSize').value;try{say('Membuat PNG '+scale+'×…');const img=await loadImage(svgUrl),canvas=document.createElement('canvas');canvas.width=imageWidth*scale;canvas.height=imageHeight*scale;canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw new Error('Gagal membuat PNG.');if(pngUrl)URL.revokeObjectURL(pngUrl);pngUrl=URL.createObjectURL(blob);download(pngUrl,safeName(file.name)+'-vector.png');say('PNG berhasil dibuat dan diunduh.','success');}catch(e){say(e.message,'error');}});
+processBtn.addEventListener('click',convert);
 })();
