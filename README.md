@@ -31,3 +31,15 @@ The ImageTracerJS browser library is loaded from jsDelivr, so an internet connec
 2. Add EPS/PDF/DXF exporters and export settings.
 3. Add a server-side queue and optional high-quality vectorization provider.
 4. Add user accounts, saved jobs and usage controls if needed.
+
+
+## GitHub Pages (no PHP / no server)
+The static app is published from the `public/` directory by `.github/workflows/pages.yml`.
+
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Open the **Actions** tab and run **Deploy NEURO VECTOR STUDIO to GitHub Pages** (or push a change under `public/`).
+4. When the deployment finishes successfully, open:
+   https://zidan121.github.io/vector-/
+
+The Pages version uses `public/index.html` and relative asset paths so it works under the repository subpath. The PHP front controller remains available for traditional PHP hosting, but is not needed for GitHub Pages.
