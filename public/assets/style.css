@@ -23,3 +23,7 @@
 .bg-buttons button:disabled{opacity:.45;cursor:not-allowed}
 .bg-help{display:block;font-size:9px;line-height:1.55;color:#8a97a7;margin-top:10px}
 @media(max-width:720px){.source-preview img{height:220px}.bg-title{align-items:flex-start;flex-direction:column}}
+
+/* HD cartoon vector controls */
+.cartoon-option{margin-top:16px!important;padding:10px 11px;border:1px solid #d9e7ff;border-radius:8px;background:#f3f7ff;color:#244c87!important;font-weight:700}
+#cartoonStrength{width:100%;accent-color:#2868e8}
