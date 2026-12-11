@@ -43,3 +43,41 @@ The static app is published from the `public/` directory by `.github/workflows/p
    https://zidan121.github.io/vector-/
 
 The Pages version uses `public/index.html` and relative asset paths so it works under the repository subpath. The PHP front controller remains available for traditional PHP hosting, but is not needed for GitHub Pages.
+
+
+## AI Cartoon + Transparent PNG (Cloudflare Worker + Replicate)
+
+The AI workflow adds two hosted model steps:
+1. Image-to-image cartoon illustration with `prunaai/p-image-edit`, with prompts designed to preserve the source vehicle/object silhouette and identifying details.
+2. Transparent background removal with `851-labs/background-remover`.
+3. Optional SVG tracing of the resulting transparent PNG using the browser ImageTracer engine.
+
+**Important:** GitHub Pages is static hosting. It cannot safely store a Replicate API token. Deploy the included `worker/` folder as a Cloudflare Worker and store the token as a Worker secret. Replicate processing is a paid API and requires account credits. The app does not promise 99% similarity; inspect the result before use.
+
+### One-time setup
+
+1. Create/sign in to a Replicate account and create an API token: https://replicate.com/account/api-tokens
+2. Create/sign in to Cloudflare and install Node.js (LTS) on your computer.
+3. Open a terminal in this repository's `worker` folder.
+4. Run:
+   ```bash
+   npx wrangler login
+   npx wrangler secret put REPLICATE_API_TOKEN
+   ```
+   Paste the Replicate token when prompted. Do not put the token in frontend JavaScript, GitHub Pages, or a public repository file.
+5. Deploy the Worker:
+   ```bash
+   npx wrangler deploy
+   ```
+6. Copy the deployed `https://neuro-vector-ai.<your-cloudflare-account>.workers.dev` URL.
+7. Open the website, paste that URL into **AI Worker URL**, then click **Simpan**. The status should say the AI Worker is connected.
+
+### AI endpoints
+
+- `POST /api/cartoon` — accepts multipart field `image` and optional `style` / `preserve`.
+- `GET /api/predictions/:id` — checks Replicate prediction status.
+- `POST /api/remove-background` — starts transparent background removal from the cartoon output URL.
+- `GET /api/download?url=<replicate-output-url>` — safely proxies generated image bytes for browser preview/download.
+- `GET /api/health` — checks Worker/token configuration.
+
+The Worker only allows browser requests from `https://zidan121.github.io` and only proxies output files from `https://replicate.delivery/`. Keep the Replicate token private and monitor provider usage/costs.
