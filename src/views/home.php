@@ -1,72 +1,10 @@
 <!doctype html>
-<html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#06152d">
-  <meta name="description" content="NEURO VECTOR STUDIO — ubah foto menjadi Vector Cartoon HD.">
-  <title>NEURO VECTOR STUDIO</title>
-  <link rel="stylesheet" href="/assets/style.css">
-</head>
-<body>
-<header class="topbar">
-  <a class="brand" href="/"><span class="brand-icon">✦</span><span>NEURO <b>VECTOR</b></span></a>
-  <nav><a href="#beranda">Beranda</a><a href="#studio">Buat Vector</a><a href="#cara">Cara Kerja</a></nav>
-  <a class="nav-cta" href="#studio">Mulai Gratis <span>↗</span></a>
-</header>
-
-<main>
-<section class="hero" id="beranda">
-  <div class="hero-copy">
-    <div class="eyebrow"><span></span> AI IMAGE TRANSFORMATION STUDIO</div>
-    <h1>Foto biasa jadi<br><em>Vector Cartoon HD.</em></h1>
-    <p>Ubah foto truk, mobil, motor, orang, dan berbagai objek menjadi ilustrasi kartun penuh detail dengan pilihan PNG transparan.</p>
-    <div class="hero-actions"><a class="primary" href="#studio">✦ Buat Vector Sekarang <span>→</span></a><a class="secondary" href="#cara">Pelajari cara kerja</a></div>
-    <div class="metrics"><div><b>HD</b><span>Detail tajam</span></div><div><b>PNG</b><span>Transparan</span></div><div><b>5+</b><span>Pilihan gaya</span></div></div>
-  </div>
-  <div class="hero-art">
-    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-    <div class="art-card"><div class="art-tag">VECTOR STYLE <span>● READY</span></div><div class="truck-emoji">🚚</div><div class="art-caption">Dari foto menjadi karya ilustrasi.</div></div>
-    <div class="float-chip chip-top">✦ HIGH DETAIL</div><div class="float-chip chip-bottom">▧ PNG TRANSPARAN</div>
-  </div>
-</section>
-
-<section class="studio-wrap" id="studio">
-  <div class="section-heading"><div><div class="eyebrow dark">YOUR CREATIVE WORKSPACE</div><h2>Mulai dari fotomu.</h2><p>Upload foto, pilih tampilan, lalu proses dengan mesin AI.</p></div><div class="secure">▣ FILE DIPROSES DENGAN VALIDASI</div></div>
-  <div class="studio-grid">
-    <section class="panel upload-panel">
-      <div class="panel-title"><span class="number">01</span><div><h3>Upload foto</h3><p>Pilih foto dengan objek yang jelas.</p></div></div>
-      <label class="dropzone" id="dropzone" for="imageInput">
-        <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp">
-        <span class="upload-icon">↑</span><strong>Tarik foto ke sini</strong><span>atau klik untuk memilih file</span><small>JPG, PNG, WEBP · Maks. 10 MB</small>
-        <img id="preview" alt="Preview foto" hidden>
-      </label>
-      <div class="file-meta" id="fileMeta">Belum ada foto dipilih</div>
-    </section>
-
-    <section class="panel settings-panel">
-      <div class="panel-title"><span class="number">02</span><div><h3>Atur gaya</h3><p>Sesuaikan hasil yang kamu inginkan.</p></div></div>
-      <label class="field-label" for="style">Gaya ilustrasi</label>
-      <select id="style"><option value="vector">Vector Cartoon — Detail</option><option value="semi-realistic">Semi Realistic Cartoon</option><option value="3d">3D Cartoon</option><option value="anime">Anime</option><option value="sticker">Sticker Illustration</option></select>
-      <span class="field-label">Latar belakang</span>
-      <div class="choice-row"><label><input type="radio" name="background" value="transparent" checked><span>PNG transparan</span></label><label><input type="radio" name="background" value="original"><span>Pertahankan latar</span></label></div>
-      <label class="field-label" for="size">Resolusi target</label>
-      <select id="size"><option value="2048">HD · 2048 px</option><option value="1024">Standard · 1024 px</option><option value="4096">Ultra HD · 4096 px</option></select>
-      <button class="process-btn" id="processBtn" type="button">✦ Proses dengan AI <span>→</span></button>
-      <div class="status" id="status" role="status">Pilih foto untuk memulai.</div>
-    </section>
-
-    <section class="panel result-panel">
-      <div class="panel-title"><span class="number">03</span><div><h3>Hasil vector</h3><p>Preview hasil proses AI kamu.</p></div></div>
-      <div class="result-stage" id="resultStage"><div class="result-placeholder"><span>✧</span><b>Hasilmu akan muncul di sini</b><small>Belum ada gambar diproses</small></div></div>
-      <a class="download-btn disabled" id="downloadBtn" href="#" aria-disabled="true">↓ Unduh PNG</a>
-    </section>
-  </div>
-  <p class="privacy-note">Privasi: file upload sementara tidak ditampilkan ke publik. Jangan unggah gambar sensitif.</p>
-</section>
-
-<section class="how" id="cara"><div class="eyebrow">SIMPLE WORKFLOW</div><h2>Tiga langkah menuju vector.</h2><div class="steps"><article><span>01</span><h3>Upload foto</h3><p>Gunakan foto yang terang dan objek terlihat jelas.</p></article><article><span>02</span><h3>Pilih karakter</h3><p>Atur gaya ilustrasi, latar, dan resolusi target.</p></article><article><span>03</span><h3>Unduh hasil</h3><p>Simpan hasil PNG setelah proses AI berhasil.</p></article></div></section>
-</main>
-<footer><a class="brand" href="/"><span class="brand-icon">✦</span><span>NEURO <b>VECTOR</b></span></a><span>Creative tools for everyone · © 2026</span></footer>
-<script src="/assets/app.js" defer></script>
-</body></html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><meta name="description" content="NEURO VECTOR STUDIO — konversi gambar bitmap menjadi vector SVG dan PNG langsung di browser."><title>NEURO VECTOR STUDIO — Image to Vector</title><link rel="stylesheet" href="/assets/style.css"><script src="https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/imagetracer_v1.2.6.js" defer></script><script src="/assets/app.js" defer></script></head>
+<body><header class="topbar"><a class="brand" href="#"><span class="brand-mark">N</span> NEURO <b>VECTOR</b></a><nav><a href="#workspace">Vectorizer</a><a href="#features">Fitur</a><a href="#how">Cara kerja</a></nav><a class="top-action" href="#workspace">Mulai vectorizing <span>↗</span></a></header>
+<main><section class="hero"><div class="hero-copy"><div class="eyebrow"><i></i> BITMAP TO VECTOR WORKSPACE</div><h1>Jadikan gambar<br><em>vector sesungguhnya.</em></h1><p>Konversi JPG, PNG, dan WebP menjadi artwork SVG yang dapat diperbesar tanpa pecah. Atur warna, detail, dan hasil ekspor langsung di browser.</p><div class="hero-buttons"><a class="btn-primary" href="#workspace">Mulai sekarang <span>→</span></a><span class="local-note">🔒 File diproses di perangkatmu</span></div><div class="hero-points"><span>✓ SVG editable</span><span>✓ PNG transparan*</span><span>✓ Tanpa upload server</span></div></div><div class="hero-visual"><div class="visual-window"><div class="window-bar"><span></span><span></span><span></span><b>VECTOR PREVIEW</b></div><div class="visual-art"><div class="visual-circle"></div><div class="truck-emoji">🚚</div><div class="vector-lines"></div><div class="visual-label">SVG · SCALABLE ARTWORK</div></div></div><div class="float-note">∞ <b>Scalable</b><small>Tidak pecah saat diperbesar</small></div></div></section>
+<section class="workspace" id="workspace"><div class="workspace-head"><div><div class="eyebrow dark">VECTOR CONVERSION TOOL</div><h2>Image vectorizer</h2><p>Upload gambar, atur parameter, lalu buat vector.</p></div><div class="engine-status"><i></i> CLIENT-SIDE ENGINE</div></div><div class="work-grid"><aside class="left-column">
+<section class="card upload-card"><div class="card-head"><span class="step">01</span><div><h3>Gambar sumber</h3><p>Pilih gambar untuk dikonversi.</p></div></div><label class="dropzone" id="dropzone" for="imageInput"><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif"><span class="upload-symbol">↑</span><b>Drop image here</b><span>atau klik untuk memilih file</span><small>PNG · JPG · WEBP · BMP · GIF · Maks. 10 MB</small></label><div class="source-preview" id="sourcePreview" hidden><img id="sourceImage" alt="Gambar sumber"><div><b id="sourceName"></b><small id="sourceInfo"></small><button type="button" class="text-button" id="removeImage">Hapus gambar</button></div></div></section>
+<section class="card options-card"><div class="card-head"><span class="step">02</span><div><h3>Pengaturan vector</h3><p>Sesuaikan hasil sesuai kebutuhan.</p></div></div><label class="option-label" for="preset">Preset kualitas</label><select id="preset"><option value="balanced">Seimbang</option><option value="detailed">Detail tinggi</option><option value="smooth">Kurva halus</option><option value="poster">Poster / warna sedikit</option></select><div class="range-head"><label for="colors">Jumlah warna</label><output id="colorsValue">24 warna</output></div><input id="colors" type="range" min="2" max="64" value="24"><div class="range-head"><label for="detail">Detail bentuk</label><output id="detailValue">Tinggi</output></div><input id="detail" type="range" min="1" max="10" value="7"><div class="range-head"><label for="noise">Pengurangan noise</label><output id="noiseValue">Normal</output></div><input id="noise" type="range" min="0" max="20" value="8"><label class="check-option"><input type="checkbox" id="smooth"> <span>Perhalus garis / kurva</span></label><label class="check-option"><input type="checkbox" id="transparent" checked> <span>Pertahankan transparansi gambar sumber</span></label><button class="btn-process" id="processBtn" type="button" disabled>✦ Convert to vector <span>→</span></button><div class="status" id="status" role="status">Pilih gambar untuk memulai.</div></section></aside>
+<section class="card result-card"><div class="result-head"><div class="card-head"><span class="step">03</span><div><h3>Preview hasil</h3><p>Periksa vector sebelum diunduh.</p></div></div><div class="preview-tabs"><button class="tab active" data-view="vector">Vector</button><button class="tab" data-view="source">Original</button></div></div><div class="preview-area checker" id="previewArea"><div class="empty-state"><span>✧</span><b>Hasil vector akan tampil di sini</b><small>Upload gambar dan tekan Convert to vector</small></div></div><div class="result-meta" id="resultMeta" hidden><span id="dimensionMeta"></span><span id="sizeMeta"></span><span id="pathsMeta"></span></div><div class="export-row"><div><label for="exportSize">Ukuran PNG</label><select id="exportSize"><option value="1">Ukuran asli</option><option value="2" selected>2× resolusi</option><option value="4">4× resolusi</option></select></div><button class="export-btn secondary-export" id="downloadSvg" disabled>↓ Download SVG</button><button class="export-btn" id="downloadPng" disabled>↓ Download PNG</button></div><div class="hint">*PNG transparan mengikuti alpha/transparansi dari gambar sumber. Penghapusan background otomatis belum termasuk dalam vector tracing.</div></section></div></section>
+<section class="features" id="features"><div class="eyebrow dark">TOOLS THAT MATTER</div><h2>Kontrol hasil vector kamu.</h2><div class="feature-grid"><article><span>◈</span><h3>Full-color tracing</h3><p>Ubah pixel menjadi kumpulan bentuk dan kurva SVG dengan palet warna yang dapat diatur.</p></article><article><span>⌁</span><h3>Detail & smoothing</h3><p>Atur kompleksitas bentuk, noise kecil, dan kurva agar hasil sesuai karakter gambar.</p></article><article><span>⇧</span><h3>Export fleksibel</h3><p>Simpan sebagai SVG untuk diedit atau PNG untuk digunakan di berbagai desain.</p></article><article><span>▧</span><h3>Transparansi</h3><p>Alpha channel pada sumber dipertahankan saat tracing jika tersedia pada file asli.</p></article></div></section>
+<section class="how" id="how"><div class="eyebrow">HOW IT WORKS</div><h2>Dari bitmap ke vector dalam tiga langkah.</h2><div class="how-grid"><article><b>01</b><h3>Upload</h3><p>Pilih gambar JPG, PNG, WebP, BMP atau GIF.</p></article><article><b>02</b><h3>Trace</h3><p>Mesin tracing membaca warna, tepi, dan bentuk untuk menyusun geometri SVG.</p></article><article><b>03</b><h3>Export</h3><p>Preview hasil lalu unduh SVG atau PNG sesuai ukuran.</p></article></div></section></main><footer><a class="brand" href="#"><span class="brand-mark">N</span> NEURO <b>VECTOR</b></a><span>NEURO VECTOR STUDIO · Image to Vector</span></footer></body></html>
